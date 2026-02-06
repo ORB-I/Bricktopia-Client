@@ -20,6 +20,14 @@ text = "Create Account"
 layout_mode = 2
 placeholder_text = "Choose username"
 
+[node name="PasswordInput" type="LineEdit" parent="VBoxContainer" unique_id=1029502249]
+layout_mode = 2
+placeholder_text = "Enter Password"
+
+[node name="ConfirmPasswordInput" type="LineEdit" parent="VBoxContainer" unique_id=1531379730]
+layout_mode = 2
+placeholder_text = "Enter Password Again"
+
 [node name="CreateAccount" type="Button" parent="VBoxContainer" unique_id=1994415146]
 layout_mode = 2
 text = "Create Account"

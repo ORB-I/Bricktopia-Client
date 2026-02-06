@@ -17,7 +17,7 @@ layout_mode = 2
 text = "Multiplayer Lobby"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=365622970]
+[node name="CreateRoomButton" type="Button" parent="VBoxContainer" unique_id=365622970]
 layout_mode = 2
 text = "Create Room"
 
@@ -39,6 +39,10 @@ layout_mode = 2
 [node name="PlayerListLabel" type="Label" parent="VBoxContainer" unique_id=328493506]
 layout_mode = 2
 
+[node name="CopyCodeButton" type="Button" parent="VBoxContainer" unique_id=755574855]
+layout_mode = 2
+text = "Copy Lobby Code"
+
 [node name="StartGameButton" type="Button" parent="VBoxContainer" unique_id=1056378300]
 layout_mode = 2
 text = "Start Game"
@@ -47,8 +51,9 @@ text = "Start Game"
 layout_mode = 2
 text = "Back To Home"
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_CreateRoomButton_pressed"]
+[connection signal="pressed" from="VBoxContainer/CreateRoomButton" to="." method="_on_CreateRoomButton_pressed"]
 [connection signal="text_submitted" from="VBoxContainer/HBoxContainer/RoomCodeInput" to="." method="_on_RoomCodeInput_text_submitted"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/JoinRoom" to="." method="_on_JoinRoomButton_pressed"]
+[connection signal="pressed" from="VBoxContainer/CopyCodeButton" to="." method="_on_StartGameButton_pressed"]
 [connection signal="pressed" from="VBoxContainer/StartGameButton" to="." method="_on_StartGameButton_pressed"]
 [connection signal="pressed" from="VBoxContainer/Menu" to="." method="_on_BackButton_pressed"]

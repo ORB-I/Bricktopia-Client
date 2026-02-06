@@ -2,54 +2,62 @@
 extends Control
 
 @onready var username_input = $VBoxContainer/UsernameInput
+@onready var password_input = $VBoxContainer/PasswordInput
+@onready var confirm_password_input = $VBoxContainer/ConfirmPasswordInput
 @onready var status_label = $VBoxContainer/StatusLabel
-var http_request = HTTPRequest.new()
 
 func _ready():
-	add_child(http_request)
-	http_request.request_completed.connect(_on_request_completed)
 	status_label.text = ""
-	username_input.grab_focus()  # Focus on input field
+	username_input.grab_focus()
+	
+	# Make password fields secret
+	password_input.secret = true
+	confirm_password_input.secret = true
 
 func _on_CreateAccountButton_pressed():
 	var username = username_input.text.strip_edges()
+	var password = password_input.text
+	var confirm_password = confirm_password_input.text
+	
+	# Validation
+	if username.length() < 3:
+		status_label.text = "❌ Username must be at least 3 characters"
+		return
+	
+	if password.length() < 3:
+		status_label.text = "❌ Password must be at least 3 characters"
+		return
+	
+	if password != confirm_password:
+		status_label.text = "❌ Passwords don't match"
+		return
 	
 	status_label.text = "Creating account..."
-	var result = await NetworkManager.signup(username)
 	
-	if result.get("success", false):
-		# Save to UserData
-		UserData.save_from_response(result, username)
-		status_label.text = "✅ " + result.get("message", "Account created!")
+	var result = await NetworkManager.signup(username, password)
+	
+	if result.get("success", false) or result.has("token"):
+		# Save auth data
+		UserData.username = username
+		UserData.user_id = result.get("user_id", "")
+		UserData.coins = result.get("coins", 100)
+		UserData.level = result.get("level", 1)
+		UserData.auth_token = result.get("token", "")
+		
+		status_label.text = "✅ Account created!\nWelcome, %s!" % username
+		
+		# Auto-redirect to main menu after 1 second
+		await get_tree().create_timer(1.0).timeout
+		get_tree().change_scene_to_file("res://MainMenu.tscn")
 	else:
-		status_label.text = "❌ " + result.get("error", result.get("message", "Failed"))
-
-func _on_request_completed(result, response_code, headers, body):
-	if result == HTTPRequest.RESULT_SUCCESS:
-		var json = JSON.new()
-		if json.parse(body.get_string_from_utf8()) == OK:
-			var response = json.get_data()
-			
-			if response.get("success", false):
-				# Save to UserData static class
-				UserData.save_from_response(response, username_input.text)
-				
-				var coins = response.get("coins", 100)
-				status_label.text = "✅ Account created!\nWelcome, %s!\nYou start with %d coins." % [username_input.text, coins]
-				
-				# Auto-redirect to game after 2 seconds
-				await get_tree().create_timer(2.0).timeout
-				get_tree().change_scene_to_file("res://GameWorld.tscn")
-			else:
-				status_label.text = "❌ " + response.get("message", "Account creation failed")
-		else:
-			status_label.text = "❌ Server error (invalid JSON)"
-	else:
-		status_label.text = "❌ Connection failed (code: %d)" % result
+		var error_msg = result.get("error", result.get("detail", "Account creation failed"))
+		if error_msg is Array:
+			error_msg = str(error_msg)
+			status_label.text = "❌ " + str(error_msg)
 
 func _on_BackButton_pressed():
 	get_tree().change_scene_to_file("res://MainMenu.tscn")
 
 # Allow Enter key to submit
-func _on_UsernameInput_text_submitted(new_text):
+func _on_ConfirmPasswordInput_text_submitted(new_text):
 	_on_CreateAccountButton_pressed()
