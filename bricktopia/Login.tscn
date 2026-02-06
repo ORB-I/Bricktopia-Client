@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://g2vpbnbboq8r"]
+
+[ext_resource type="Script" uid="uid://duo7cuyshnyda" path="res://login.gd" id="1_6uxbt"]
+
+[node name="Login" type="Control" unique_id=383403106]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_6uxbt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1218991352]
+layout_mode = 0
+offset_right = 207.0
+offset_bottom = 109.0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=799285177]
+layout_mode = 2
+text = "Create Account"
+
+[node name="UsernameInput" type="LineEdit" parent="VBoxContainer" unique_id=1461807641]
+layout_mode = 2
+placeholder_text = "Choose username"
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1994415146]
+layout_mode = 2
+text = "Login"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=315992026]
+layout_mode = 2
+text = "Back To Menu"
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer" unique_id=575781698]
+layout_mode = 2
+text = "(Status)"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_LoginButton_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_BackButton_pressed"]
